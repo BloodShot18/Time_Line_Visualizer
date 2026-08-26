@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local SDK path (never commit)
+local.properties
+
+# Signing material — CI generates its own ephemeral keystore
+signing/
+*.jks
+*.keystore
+
+# OS junk
+.DS_Store

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Timeline Replay</string>
+
+    <!-- Welcome screen -->
+    <string name="header">🗺️ Timeline Replay</string>
+    <string name="tagline">Turn your Google Timeline into a cinematic travel movie — right on your phone.</string>
+
+    <string name="how_title">HOW IT WORKS</string>
+    <string name="how_body">Make a movie from the locations Google already saved for you.\n\n<b>STEP 1 — Get your Timeline .json file</b>\nPick whichever option is easier:\n\n<b>Option A · Quick export (newest)</b>\n1. Open the <i>Google Maps</i> app on your phone.\n2. Tap your profile picture → <i>Your Timeline</i>.\n3. Open the menu (⋮) and choose <i>Export your timeline</i> (or <i>Download</i>).\n4. Save the exported .json file where you can find it.\n\n<b>Option B · Google Takeout (classic)</b>\n1. Go to <i>takeout.google.com</i> and sign in.\n2. Tap <i>Deselect all</i>, then tick only <i>Location History (Maps)</i>.\n3. Press <i>Next step</i> → <i>Create export</i> and wait for the email.\n4. Download the .zip and unzip it.\n5. Inside <i>Location History (Maps)</i>, find <i>Records.json</i>, <i>Locations.json</i> or <i>Timeline.json</i>. Older exports use <i>Location History.json</i>.\n\n<b>STEP 2 — Render &amp; save</b>\nTap the button below, pick your file, watch the movie, then hit <i>Save</i>. The clip lands in <i>Movies → Timeline Replay</i> in your gallery, ready to share.</string>
+
+    <string name="pick_btn">📂   Choose my Timeline .json</string>
+    <string name="demo_btn">✨   Try the demo journey</string>
+    <string name="demo_hint">No file handy? The demo replays a sample round-the-world trip.</string>
+    <string name="privacy_note">🔒 Private by design — everything is parsed and rendered on this device. Nothing is ever uploaded.</string>
+
+    <!-- Working state -->
+    <string name="stage_reading">Reading &amp; parsing your Timeline…</string>
+    <string name="stage_designing">Composing scenes…</string>
+    <string name="stage_encoding_fmt">Encoding movie… %1$d%%</string>
+    <string name="cancel_btn">Cancel</string>
+
+    <!-- Preview state -->
+    <string name="ready_title">🎬 Your movie is ready!</string>
+    <string name="ready_meta_fmt">%1$d locations · %2$d s · 720×1280 · MP4</string>
+    <string name="save_btn">💾  Save to gallery</string>
+    <string name="restart_btn">↺  Make another</string>
+    <string name="preview_hint">Saved clips land in Gallery → Movies → Timeline Replay</string>
+    <string name="saving">Saving…</string>
+    <string name="saved_toast_fmt">Saved to %1$s</string>
+    <string name="already_saved">Already saved ✓</string>
+
+    <!-- Errors & notices -->
+    <string name="err_title">Could not read that file</string>
+    <string name="err_cant_open">Could not open the selected file.</string>
+    <string name="err_generic">Reason: %1$s\n\nQuick fixes:\n• Make sure you unzipped the export and picked the .json inside it\n• Supported: Records.json, Locations.json, Timeline.json, Location History.json\n• Huge exports (multi-GB) may be trimmed to fit memory</string>
+    <string name="truncated_toast">Very large file — trimmed to its first ~96 MB.</string>
+    <string name="cancelled_toast">Cancelled</string>
+    <string name="storage_denied">Storage permission is needed to save on this Android version.</string>
+    <string name="save_failed_fmt">Save failed: %1$s</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Orbit ring (dashed) -->
+    <path
+        android:pathData="M54,24 a30,30 0 1,1 -0.01,0"
+        android:strokeColor="#818CF8"
+        android:strokeWidth="2"
+        android:strokeDashWidth="6"
+        android:strokeDashGap="5"
+        android:fillColor="#00000000" />
+
+    <!-- Location pin -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M54,27c-9.4,0 -17,7.6 -17,17 0,12.7 17,38 17,38s17,-25.3 17,-38c0,-9.4 -7.6,-17 -17,-17z" />
+
+    <!-- Pin core -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,37.5a6.5,6.5 0 1,0 0.001,13a6.5,6.5 0 1,0 -0.001,-13z" />
+</vector>

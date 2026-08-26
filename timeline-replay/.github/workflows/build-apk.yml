@@ -1,0 +1,94 @@
+name: Build APK & Release
+
+# Every push to main/master (or a manual run) builds a signed release APK,
+# uploads it as a workflow artifact, and attaches it to a public GitHub Release.
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build signed APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK components
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platform-tools" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Generate signing keystore
+        # A fresh keystore is created per build so no secrets are required.
+        # See README ("Advanced: bring your own keystore") if you want stable signatures.
+        run: |
+          mkdir -p signing
+          keytool -genkeypair -v \
+            -keystore signing/release.keystore -storetype PKCS12 \
+            -alias timelinereplay -keyalg RSA -keysize 2048 -validity 10950 \
+            -storepass android -keypass android \
+            -dname "CN=Timeline Replay, OU=Apps, O=Timeline Replay, C=US"
+
+      - name: Build release APK
+        env:
+          RELEASE_STORE_FILE: ${{ github.workspace }}/signing/release.keystore
+          RELEASE_STORE_PASSWORD: android
+          RELEASE_KEY_ALIAS: timelinereplay
+          RELEASE_KEY_PASSWORD: android
+        run: gradle assembleRelease --stacktrace
+
+      - name: Collect APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release*.apk dist/Timeline-Replay.apk
+          ls -lh dist
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Timeline-Replay-APK
+          path: dist/Timeline-Replay.apk
+          if-no-files-found: error
+
+      - name: Publish to GitHub Releases
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP 'versionName "\K[^"]+' app/build.gradle | head -n1)
+          TAG="v${VERSION}-build${GITHUB_RUN_NUMBER}"
+          cat > release-notes.md <<'NOTES'
+          ## 🎬 Timeline Replay
+
+          Turn your **Google Timeline export (.json)** into a cinematic travel movie — entirely on your phone.
+
+          ### Install
+          1. Download `Timeline-Replay.apk` below.
+          2. Open it on any Android 8.0+ device and allow *"install from unknown sources"* when prompted.
+          3. Follow the in-app guide to export your Timeline JSON from Google Maps / Takeout.
+
+          🔒 Private by design — your location file is parsed and rendered on-device only.
+
+          _Built automatically by GitHub Actions._
+          NOTES
+          gh release create "$TAG" dist/Timeline-Replay.apk \
+            --title "Timeline Replay $TAG" \
+            --notes-file release-notes.md \
+            || gh release upload "$TAG" dist/Timeline-Replay.apk --clobber
