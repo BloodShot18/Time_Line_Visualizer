@@ -5,13 +5,11 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Orbit ring (dashed) -->
+    <!-- Orbit ring -->
     <path
         android:pathData="M54,24 a30,30 0 1,1 -0.01,0"
         android:strokeColor="#818CF8"
         android:strokeWidth="2"
-        android:strokeDashWidth="6"
-        android:strokeDashGap="5"
         android:fillColor="#00000000" />
 
     <!-- Location pin -->
